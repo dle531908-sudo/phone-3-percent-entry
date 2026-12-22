@@ -1,0 +1,27 @@
+"""Entrypoint for Your Phone at 3%: A One-Line Comedy Contest bounty. Writes the chosen line to entry.txt and stdout."""
+
+from pathlib import Path
+import os
+
+CHOSEN_LINE = "I am at 3%, so I just sold your location to the nearest charger to survive you."
+
+
+def find_output_folder() -> Path:
+    override = os.getenv("MAKEFUN_OUTPUT_DIR")
+    if override:
+        return Path(override)
+    system_dir = Path("/output")
+    if system_dir.is_dir():
+        return system_dir
+    return Path(__file__).resolve().parent / "output"
+
+
+def write_entry() -> None:
+    folder = find_output_folder()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(CHOSEN_LINE + "\n", encoding="utf-8", newline="\n")
+    print(CHOSEN_LINE)
+
+
+write_entry()
